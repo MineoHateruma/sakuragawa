@@ -41,3 +41,55 @@ export const STATUS_CONFIG: Record<PostStatus, { label: string; color: string }>
   published: { label: "公開済み", color: "bg-green-100 text-green-700" },
   failed: { label: "失敗", color: "bg-red-100 text-red-700" },
 };
+
+// Procurement types
+export interface Vendor {
+  id: string;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  unit: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface InvoiceItem {
+  id: string;
+  invoiceId: string;
+  productId: string;
+  product: Product;
+  quantity: number;
+  unitPrice: number;
+  amount: number;
+}
+
+export interface Invoice {
+  id: string;
+  vendorId: string;
+  vendor: Vendor;
+  invoiceDate: string;
+  totalAmount: number;
+  imageUrl: string;
+  note: string;
+  items: InvoiceItem[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface OcrResult {
+  vendorName: string | null;
+  invoiceDate: string | null;
+  items: Array<{
+    productName: string;
+    quantity: number | null;
+    unitPrice: number | null;
+    amount: number | null;
+  }>;
+  totalAmount: number | null;
+  note: string | null;
+}
